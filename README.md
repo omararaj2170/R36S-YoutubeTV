@@ -1,5 +1,10 @@
 # R36S-YoutubeTV
 
+## Support
+If this project helped you get YouTube TV running on your R36S, you can support my work on Ko-fi:
+- [![Ko-fi](https://shields.io)](https://ko-fi.com/omararaj2170)
+
+
 A lightweight native C + WebKitGTK wrapper that runs the 10-foot **YouTube TV** (`https://youtube.com`) interface on the **R36S** (RK3326 / ArkOS) with full gamepad navigation, 480p H.264/AAC video playback, and interactive SD1/SD2 swap setup.
 
 ---
