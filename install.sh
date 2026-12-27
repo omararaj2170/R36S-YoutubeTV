@@ -4,12 +4,13 @@ set -e
 echo "=========================================="
 echo "     R36S YouTube TV (ArkOS) Installer    "
 echo "=========================================="
+echo " Made By omararaj2170 
+echo " MIT License
 
 # 1. Ensure Ubuntu 19.10 (eoan) repositories resolve via old-releases if needed
-if grep -q "https://ubuntu.com" /etc/apt/sources.list 2>/dev/null; then
+if grep -qE "archive\.ubuntu\.com|ports\.ubuntu\.com" /etc/apt/sources.list 2>/dev/null; then
     echo "[1/6] Updating ArkOS apt sources to https://ubuntu.com..."
-    sudo sed -i 's|http://ubuntu.com|http://ubuntu.com|g' /etc/apt/sources.list
-    sudo sed -i 's|http://ubuntu.com|http://ubuntu.com|g' /etc/apt/sources.list
+    sudo sed -i 's|http://[^ ]*ubuntu\.com/ubuntu[^ ]*|http://ubuntu.com|g' /etc/apt/sources.list
 fi
 
 # 2. Install build tools, WebKitGTK, Xorg, and GStreamer H.264/AAC codecs
@@ -33,7 +34,6 @@ read -rp "Select an option [1-3]: " SWAP_CHOICE
 
 SWAP_TARGET=""
 if [ "$SWAP_CHOICE" = "1" ]; then
-    # Prefer /roms if it has space, otherwise /swapfile on root
     if mountpoint -q /roms 2>/dev/null; then
         SWAP_TARGET="/roms/swapfile"
     else
@@ -132,12 +132,11 @@ int main(void) {
     return 0;
 }
 EOF
-cp /tmp/yttv_exit.c src/yttv_exit.c
 
-gcc src/yt_tv.c -o /tmp/yt-tv -I/usr/include/aarch64-linux-gnu -I/usr/include $(pkg-config --cflags --libs gtk+-3.0 webkit2gtk-4.0)
+gcc yt_tv.c -o /tmp/yt-tv -I/usr/include/aarch64-linux-gnu -I/usr/include $(pkg-config --cflags --libs gtk+-3.0 webkit2gtk-4.0)
 sudo mv /tmp/yt-tv /usr/local/bin/yt-tv
 
-gcc src/yttv_exit.c -O2 -o /tmp/yttv-exit -I/usr/include/aarch64-linux-gnu -I/usr/include
+gcc /tmp/yttv_exit.c -O2 -o /tmp/yttv-exit -I/usr/include/aarch64-linux-gnu -I/usr/include
 sudo mv /tmp/yttv-exit /usr/local/bin/yttv-exit
 
 # 6. Install controller mapping, launcher script, and persistent storage directories
@@ -146,16 +145,16 @@ mkdir -p /home/ark/.local/share/yt-tv /home/ark/.cache/yt-tv
 sudo chown -R ark:ark /home/ark/.local/share/yt-tv /home/ark/.cache/yt-tv
 
 mkdir -p /roms/tools
-cp config/youtubetv.gptk /roms/tools/youtubetv.gptk
-cp scripts/YouTubeTV.sh /roms/tools/YouTubeTV.sh
+cp youtubetv.gptk /roms/tools/youtubetv.gptk
+cp YouTubeTV.sh /roms/tools/YouTubeTV.sh
 
 if [ -d /roms2/tools ]; then
-    cp config/youtubetv.gptk /roms2/tools/youtubetv.gptk
-    cp scripts/YouTubeTV.sh /roms2/tools/YouTubeTV.sh
+    cp youtubetv.gptk /roms2/tools/youtubetv.gptk
+    cp YouTubeTV.sh /roms2/tools/YouTubeTV.sh
 fi
 
 sudo mkdir -p /opt/system/Tools
-sudo cp scripts/YouTubeTV.sh /opt/system/Tools/YouTubeTV.sh
+sudo cp YouTubeTV.sh /opt/system/Tools/YouTubeTV.sh
 sudo chmod +x /opt/system/Tools/YouTubeTV.sh
 
 echo "=== Installation complete! Restarting EmulationStation... ==="
