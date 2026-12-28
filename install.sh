@@ -4,8 +4,8 @@ set -e
 echo "=========================================="
 echo "     R36S YouTube TV (ArkOS) Installer    "
 echo "=========================================="
-echo " Made By omararaj2170 
-echo " MIT License
+echo " Made By omararaj2170 "
+echo " MIT License "
 
 # 1. Ensure Ubuntu 19.10 (eoan) repositories resolve via old-releases if needed
 if grep -qE "archive\.ubuntu\.com|ports\.ubuntu\.com" /etc/apt/sources.list 2>/dev/null; then
